@@ -4,8 +4,9 @@ import { GRID_SIZE, GAME_SETTINGS } from './Config.js';
 import { UIManager } from './UIManager.js';
 
 export class GameManager {
-    constructor(renderer) {
+    constructor(renderer, screenManager = null) {
         this.renderer = renderer;
+        this.screenManager = screenManager;
         this.uiManager = new UIManager();
         this.gridSystem = new GridSystem();
         this.player = new Player(GAME_SETTINGS.PLAYER_START.x, GAME_SETTINGS.PLAYER_START.y);
@@ -13,6 +14,7 @@ export class GameManager {
 
         this.turn = 'PLAYER'; // PLAYER -> SPIRIT -> RESOLVE
         this.gameOver = false;
+        this.turnCount = 0; // 生存回合数
 
         // Timer & AP System
         this.timeLeft = GAME_SETTINGS.TURN_TIME_LIMIT;
@@ -42,6 +44,7 @@ export class GameManager {
         // Reset State
         this.timeLeft = GAME_SETTINGS.TURN_TIME_LIMIT;
         this.currentAP = GAME_SETTINGS.PLAYER_AP;
+        this.turnCount = 0; // 重置回合计数
 
         this.uiManager.updateAP(this.currentAP);
         this.checkDanger();
@@ -247,6 +250,7 @@ export class GameManager {
         this.timeLeft = GAME_SETTINGS.TURN_TIME_LIMIT;
         this.currentAP = GAME_SETTINGS.PLAYER_AP;
         this.turn = 'PLAYER';
+        this.turnCount++; // 递增生存回合数
 
         this.uiManager.updateScore(this.gridSystem.lightCount);
         this.uiManager.updateAP(this.currentAP);
@@ -290,7 +294,14 @@ export class GameManager {
         this.spirit.visible = true;
 
         this.renderer.draw(this.gridSystem, this.player, this.spirit, 0);
-        this.uiManager.showGameOver(msg, win);
+        
+        // 调用ScreenManager显示游戏结束界面
+        if (this.screenManager) {
+            this.screenManager.showGameOverVideo(this.turnCount, win);
+        } else {
+            // 降级处理：如果没有ScreenManager则显示警告
+            this.uiManager.showGameOver(msg, win);
+        }
     }
 
     updateEnvironment() {

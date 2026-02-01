@@ -304,3 +304,135 @@ canvas {
 }
 
 /* Etched look */
+
+/* ========================================
+   Screen Overlay System (5-Layer UI)
+   ======================================== */
+
+.screen-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+    z-index: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+    pointer-events: none;
+}
+
+.screen-overlay.active {
+    z-index: 100;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Full Screen Image Display */
+.fullscreen-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+}
+
+/* Full Screen Video Display */
+.fullscreen-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Game Screen Container - Device Body */
+#game-screen.active .device-body {
+    position: relative;
+}
+
+/* Game Over Stats Container */
+.gameover-stats-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 60px 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 600px;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.8);
+    animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.gameover-result {
+    font-size: 2.5rem;
+    font-weight: bold;
+    font-family: 'VT323', monospace;
+    color: #fdfdca;
+    text-shadow: 0 0 10px rgba(253, 253, 202, 0.5);
+    margin-bottom: 20px;
+}
+
+.gameover-turn-count {
+    font-size: 1.5rem;
+    color: #fdfdca;
+    font-family: 'VT323', monospace;
+    margin-bottom: 30px;
+}
+
+.gameover-buttons {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.gameover-btn {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-family: 'VT323', monospace;
+    border: 2px solid #fdfdca;
+    background: rgba(253, 253, 202, 0.1);
+    color: #fdfdca;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px rgba(253, 253, 202, 0.5);
+    box-shadow: 0 0 15px rgba(253, 253, 202, 0.2);
+}
+
+.gameover-btn:hover {
+    background: rgba(253, 253, 202, 0.2);
+    box-shadow: 0 0 25px rgba(253, 253, 202, 0.4);
+    transform: translateY(-2px);
+}
+
+.gameover-btn:active {
+    transform: translateY(0);
+}
+
+.restart-btn {
+    /* Restart Button */
+}
+
+.back-btn {
+    /* Back Button */
+}
